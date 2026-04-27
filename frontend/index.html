@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherBot — AI Weather Assistant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ── Sidebar ──────────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">
+          <span class="logo-icon">⛅</span>
+          <span class="logo-text">WeatherBot</span>
+        </div>
+
+        <button id="newChatBtn" class="new-chat-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          New chat
+        </button>
+      </div>
+
+      <div class="suggestions-section">
+        <p class="suggestions-label">Try asking</p>
+        <button class="chip" data-prompt="What's the weather like in Tokyo right now?">
+          🗼 Tokyo weather now
+        </button>
+        <button class="chip" data-prompt="Give me a 7-day forecast for London">
+          📅 London 7-day forecast
+        </button>
+        <button class="chip" data-prompt="Compare the weather in New York and Miami">
+          🔄 Compare NYC vs Miami
+        </button>
+        <button class="chip" data-prompt="What time does the sun rise and set in Sydney today?">
+          🌅 Sydney sunrise & sunset
+        </button>
+        <button class="chip" data-prompt="Is it a good day to go hiking in Denver, Colorado?">
+          🥾 Hiking in Denver?
+        </button>
+        <button class="chip" data-prompt="What's the 5-day forecast for Paris? Should I pack an umbrella?">
+          ☂️ Paris — pack umbrella?
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="status-row" id="statusRow">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="status-text" id="statusText">Connecting…</span>
+        </div>
+        <p class="attribution">Powered by Claude + Open-Meteo</p>
+      </div>
+    </aside>
+
+    <!-- ── Main chat ─────────────────────────────────────────────── -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <h1 class="chat-title">Weather Assistant</h1>
+        <button id="clearBtn" class="clear-btn" title="Clear conversation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14H6L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
+            <path d="M9 6V4h6v2"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="messages" id="messages">
+        <!-- Welcome card -->
+        <div class="welcome" id="welcomeCard">
+          <div class="welcome-icon">⛅</div>
+          <h2>Hello! I'm WeatherBot</h2>
+          <p>
+            I can look up real-time weather conditions, multi-day forecasts,
+            compare any two cities, and tell you sunrise/sunset times — anywhere on Earth.
+          </p>
+          <p class="welcome-hint">Pick a suggestion on the left or type your question below.</p>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-row">
+          <textarea
+            id="msgInput"
+            placeholder="Ask about weather anywhere in the world…"
+            rows="1"
+            maxlength="1000"
+          ></textarea>
+          <button id="sendBtn" class="send-btn" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"/>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Free real-time data · No account required · Worldwide coverage</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
